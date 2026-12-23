@@ -294,3 +294,10 @@ Launch with a small, numbered first batch and make the founder part of the story
 - Confirm the final alcohol content with a lab if needed.
 - Never use customer photos or testimonials without permission.
 - Keep home address private; use appointment-only pickup.
+
+
+---
+
+## 17. Global growth
+
+For the full market research, export/regulatory notes, diaspora strategy, market prioritization and 90-day global action plan, see [GLOBAL_GROWTH.md](GLOBAL_GROWTH.md).

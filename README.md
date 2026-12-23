@@ -23,7 +23,7 @@ Founded by **Ranjita Hegde**, who holds an MSc in Biotechnology and has industry
 
 - Custom brand identity: logo mark, favicons, PWA icons, Open Graph image and product bottle illustrations.
 - Deep plum, passion-fruit gold, botanical green and cream visual system with Fraunces and Manrope.
-- Hero, brand manifesto, brand story, science/process section, founder story, serving ritual, ingredient transparency, FAQ and contact.
+- Hero, brand manifesto, brand story, science/process section, founder story, **founder's note**, serving ritual, ingredient transparency, FAQ and contact.
 - Six products: four 250 ml brews and two curated packs.
 - Search, category filters, sorting, quick-view details and persistent shopping bag.
 - Checkout that supports **secure online payments via Razorpay** when the backend is connected, with email/WhatsApp ordering as a fallback.
@@ -32,6 +32,7 @@ Founded by **Ranjita Hegde**, who holds an MSc in Biotechnology and has industry
 - Local SEO metadata, JSON-LD, sitemap, robots.txt, 404 page, PWA manifest and service worker.
 - **Backend API** in `backend/`: server-side pricing, SQLite orders, Razorpay orders + signature verification, webhook handling, mock payment mode, Resend email notifications and an admin order desk at `/admin`.
 - **Marketing playbook** in `MARKETING.md`: manifesto, founder story, launch campaign, content calendar, social scripts, email flows and stockist pitch.
+- **Global research & growth plan** in `GLOBAL_GROWTH.md`: market sizing, export/regulatory notes, diaspora strategy, market prioritization and a 90-day global action plan.
 - GitHub Actions validation workflow and a launch checklist.
 
 ## Run locally
@@ -190,11 +191,12 @@ passionfruit-kombucha/
 ├── scripts/validate.mjs
 ├── .github/workflows/validate.yml
 ├── MARKETING.md
+├── GLOBAL_GROWTH.md
 ├── CREDITS.md
 └── README.md
 ```
 
-Run `node scripts/validate.mjs` to check local links, anchors, images, product IDs and JavaScript syntax. The same check runs in GitHub Actions on every push and pull request.
+Run `node scripts/validate.mjs` to check local links, anchors, images, product IDs, backend catalogue parity and JavaScript syntax. The same check, plus the backend API test suite, runs in GitHub Actions on every push and pull request.
 
 ## Launch checklist
 

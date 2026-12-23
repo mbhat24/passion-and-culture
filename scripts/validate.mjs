@@ -43,6 +43,7 @@ const requiredFiles = [
   "assets/images/founders-four.jpg",
   "assets/images/culture-club.jpg",
   "MARKETING.md",
+  "GLOBAL_GROWTH.md",
   "backend/server.js",
   "backend/catalog.js",
   "backend/db.js",

@@ -1432,6 +1432,132 @@ a {
   color: var(--berry);
 }
 
+/* Founder's note */
+.founders-note-section {
+  background: var(--cream);
+}
+
+.founders-note-layout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(40px, 6vw, 86px);
+  align-items: start;
+}
+
+.founders-note-intro {
+  position: sticky;
+  top: 110px;
+}
+
+.founders-note-kicker {
+  max-width: 360px;
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.founders-note-signoff {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.founders-note-signoff img {
+  width: 66px;
+  height: 66px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+.founders-note-signoff strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--plum);
+}
+
+.founders-note-signoff span {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+
+.founders-note-letter {
+  position: relative;
+  padding: clamp(28px, 4vw, 54px);
+  border: 1px solid rgba(26, 15, 34, 0.14);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 22px 60px rgba(26, 15, 34, 0.07);
+}
+
+.founders-note-letter::before {
+  content: "“";
+  position: absolute;
+  top: 14px;
+  right: 30px;
+  font-family: var(--serif);
+  font-size: 110px;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.founders-note-letter p {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 19px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.55vw, 23px);
+  line-height: 1.55;
+  color: var(--plum);
+}
+
+.founders-note-letter p:first-child::first-letter {
+  float: left;
+  padding-right: 10px;
+  font-family: var(--serif);
+  font-size: 4.2em;
+  font-weight: 600;
+  line-height: 0.78;
+  color: var(--magenta);
+}
+
+.founders-note-letter .founders-note-signature {
+  margin-top: 30px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--berry);
+}
+
+.founders-note-signature strong {
+  font-weight: 700;
+  color: var(--plum);
+}
+
+.story-founder-link {
+  margin-top: 18px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* Ritual */
 .ritual-section {
   background: var(--leaf);
@@ -3167,6 +3293,32 @@ a {
 
   .story-copy p {
     font-size: 14px;
+  }
+
+  .founders-note-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .founders-note-intro {
+    position: static;
+  }
+
+  .founders-note-letter {
+    padding: 26px 20px 28px;
+  }
+
+  .founders-note-letter p {
+    font-size: 18px;
+  }
+
+  .founders-note-letter::before {
+    font-size: 80px;
+    right: 18px;
+  }
+
+  .contact-actions .btn {
+    width: 100%;
   }
 
   .ritual-steps {

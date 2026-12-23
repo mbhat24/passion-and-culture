@@ -1,4 +1,4 @@
-const CACHE_NAME = "passion-culture-v2";
+const CACHE_NAME = "passion-culture-v3";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -14,7 +14,7 @@ const CORE_ASSETS = [
   "assets/fonts/manrope.woff2",
   "assets/images/logo-mark.svg",
   "assets/images/hero-fruit.jpg",
-  "assets/images/founder-ranjita.jpg",
+  "assets/images/founder-ranjita-portrait.jpg",
   "assets/images/bottle-original.png",
   "assets/images/wild-original.jpg",
   "assets/images/ginger-sun.jpg",
@@ -22,7 +22,7 @@ const CORE_ASSETS = [
   "assets/images/lemongrass-bloom.jpg",
   "assets/images/founders-four.jpg",
   "assets/images/culture-club.jpg",
-  "assets/images/og-image.jpg",
+  "assets/images/og-image-founder.jpg",
   "favicon.svg",
   "icon-192.png",
   "icon-512.png",

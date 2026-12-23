@@ -17,7 +17,7 @@ Passion & Culture is built around a double meaning:
 - **Passion** — passion fruit, the golden fruit of the Western Ghats, and the obsession behind a small craft brewery.
 - **Culture** — the living SCOBY culture that ferments every bottle, and the culture of Sirsi and the Western Ghats.
 
-Founded by **Ranjita Hegde**, who holds an MSc in Biotechnology and has industry experience as a biotechnology intern. She comes from a highly educated family where learning and curiosity were part of everyday life. Her lab discipline — measured temperatures, healthy cultures, pH checks and patient tasting — is a core part of the brand story. The brand deliberately avoids health claims and focuses on taste, craft, transparency and responsible drinking.
+Founded by **Ranjita Hegde**, who holds an MSc in Biotechnology and has industry experience as a biotechnology intern. She grew up in a family with a strong tradition of education, where learning and curiosity were part of everyday life. Her lab discipline — measured temperatures, healthy cultures, pH checks and patient tasting — is a core part of the brand story. The brand deliberately avoids health claims and focuses on taste, craft, transparency and responsible drinking.
 
 ## What's included
 
@@ -72,7 +72,7 @@ Edit `assets/js/products.js`. Each product supports:
 
 `id`, `name`, `category`, `size`, `price`, `mrp`, `badge`, `flavor`, `tasting`, `image`, `alt`, `description`, `ingredients`, `serving`, `storage`, `details`.
 
-Current recipes, prices and bottle labels are demo content. Replace them with the real recipes, lab-verified details and actual packaging before accepting orders. The founder portrait (`assets/images/founder-ranjita.jpg`) is supplied by Ranjita Hegde; keep her face unaltered when replacing or cropping it.
+Current recipes, prices and bottle labels are demo content. Replace them with the real recipes, lab-verified details and actual packaging before accepting orders. The founder portrait (`assets/images/founder-ranjita-portrait.jpg`) is supplied by Ranjita Hegde. The background was replaced and the saree colour-graded for a professional studio portrait; her face is unaltered. Keep her face untouched when replacing or re-cropping it.
 
 ### 3. Real product photos
 

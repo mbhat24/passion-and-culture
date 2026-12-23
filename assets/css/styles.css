@@ -793,6 +793,71 @@ a {
   padding-bottom: 6px;
 }
 
+/* Manifesto */
+.manifesto-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 9vw, 120px) 0;
+  background: var(--plum);
+  color: var(--cream);
+}
+
+.manifesto-section::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 620px;
+  height: 620px;
+  border: 1px solid rgba(244, 182, 63, 0.18);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.manifesto-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.manifesto-section .eyebrow {
+  justify-content: center;
+  color: var(--gold);
+}
+
+.manifesto-text {
+  margin: 20px 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(46px, 6.4vw, 88px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--cream);
+}
+
+.manifesto-text em {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.manifesto-inner p {
+  max-width: 760px;
+  margin: 0 auto 26px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.75;
+  color: rgba(251, 244, 228, 0.72);
+}
+
+.manifesto-sign {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-style: italic;
+  color: var(--gold);
+}
+
 /* Features */
 .features-section {
   background: var(--paper);
@@ -2479,6 +2544,61 @@ a {
 
 .order-message.is-visible {
   display: block;
+}
+
+.payment-note {
+  margin: -2px 0 0;
+  padding: 9px 12px;
+  border: 1px dashed rgba(31, 90, 60, 0.28);
+  border-radius: 8px;
+  background: rgba(31, 90, 60, 0.06);
+  color: var(--leaf);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.payment-success {
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid rgba(31, 90, 60, 0.28);
+  border-radius: 12px;
+  background: rgba(31, 90, 60, 0.08);
+  text-align: center;
+}
+
+.payment-success-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: var(--cream);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.payment-success h4 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--plum);
+}
+
+.payment-success p {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.payment-success strong {
+  color: var(--plum);
 }
 
 /* Toast */

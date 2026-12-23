@@ -28,7 +28,7 @@
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/images/hero-fruit.jpg" as="image">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -226,6 +226,15 @@
           <span class="ticker-item">Live cultures</span>
           <span class="ticker-item">No artificial flavours</span>
         </div>
+      </div>
+    </section>
+
+    <section class="manifesto-section" aria-labelledby="manifesto-title">
+      <div class="container manifesto-inner reveal">
+        <span class="eyebrow">Our manifesto</span>
+        <h2 class="manifesto-text" id="manifesto-title">We believe the best things are <em>alive.</em></h2>
+        <p>That fermentation is a conversation between tea, fruit, time and a little wildness. That a drink can be precise without being boring, local without being small, and good without needing a label to shout about it.</p>
+        <div class="manifesto-sign">— Passion &amp; Culture, Sirsi</div>
       </div>
     </section>
 
@@ -673,7 +682,7 @@
       </button>
       <div class="checkout-head">
         <h2 id="checkout-title">Complete your order</h2>
-        <p>No online payment needed yet. We'll confirm availability and share UPI/bank details personally.</p>
+        <p>Pay securely online with Razorpay, or send your order by email/WhatsApp. We'll confirm availability and delivery personally.</p>
       </div>
       <div class="checkout-body">
         <form class="checkout-form" id="checkout-form" novalidate>
@@ -733,12 +742,20 @@
           <div class="summary-row total"><span>Total</span><span id="order-total">₹0</span></div>
           <div class="order-options" id="order-options">
             <h4>Send your order</h4>
-            <p>Choose how you'd like to send it. We'll reply to confirm availability and share payment details.</p>
+            <p>Choose how you'd like to complete your order. We'll confirm availability and delivery personally.</p>
+            <button class="btn btn-gold btn-block" type="button" id="pay-online" hidden>Pay securely online</button>
             <a class="btn btn-gold btn-block" id="send-whatsapp" href="#" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
             <a class="btn btn-gold btn-block" id="send-email" href="#">Send by email</a>
             <button class="btn btn-outline btn-block" type="button" id="copy-order">Copy order details</button>
+            <p class="payment-note" id="payment-note" hidden>Secure payments by Razorpay · UPI, cards &amp; netbanking</p>
             <pre class="order-message" id="order-message" aria-live="polite"></pre>
             <p id="order-channel-note"></p>
+          </div>
+          <div class="payment-success" id="payment-success" hidden>
+            <span class="payment-success-icon" aria-hidden="true">✓</span>
+            <h4>Payment received. Thank you!</h4>
+            <p>Order <strong id="payment-success-ref"></strong> is confirmed. We'll send delivery updates to your email or phone.</p>
+            <button class="btn btn-outline btn-block" type="button" id="continue-shopping">Continue shopping</button>
           </div>
         </div>
       </div>
@@ -751,9 +768,9 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
   </button>
 
-  <script src="assets/js/config.js?v=2" defer></script>
-  <script src="assets/js/products.js?v=2" defer></script>
-  <script src="assets/js/ui.js?v=2" defer></script>
-  <script src="assets/js/shop.js?v=2" defer></script>
+  <script src="assets/js/config.js?v=4" defer></script>
+  <script src="assets/js/products.js?v=4" defer></script>
+  <script src="assets/js/ui.js?v=4" defer></script>
+  <script src="assets/js/shop.js?v=4" defer></script>
 </body>
 </html>

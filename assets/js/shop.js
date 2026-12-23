@@ -1,5 +1,6 @@
 (() => {
   const config = window.PASSION_CULTURE || {};
+  const apiBase = String(config.apiBaseUrl || "").replace(/\/$/, "");
   const products = Array.isArray(window.PASSION_PRODUCTS) ? window.PASSION_PRODUCTS : [];
   const productMap = new Map(products.map((product) => [product.id, product]));
   const storageKey = "passion-culture-cart-v1";
@@ -41,6 +42,11 @@
   const sendWhatsapp = document.getElementById("send-whatsapp");
   const sendEmail = document.getElementById("send-email");
   const copyOrderButton = document.getElementById("copy-order");
+  const payOnlineButton = document.getElementById("pay-online");
+  const paymentNote = document.getElementById("payment-note");
+  const paymentSuccess = document.getElementById("payment-success");
+  const paymentSuccessRef = document.getElementById("payment-success-ref");
+  const continueShoppingButton = document.getElementById("continue-shopping");
   const stylingForm = document.getElementById("styling-form");
   const stylingStatus = document.getElementById("styling-status");
 
@@ -56,6 +62,8 @@
     .map((item) => ({ id: item.id, qty: Math.min(99, Math.max(1, Math.floor(Number(item.qty)))) }));
 
   let lastOrderMessage = "";
+  let currentOrderData = null;
+  let onlinePaymentBusy = false;
   const layerFocus = new Map();
 
   function loadStored(key, fallback) {
@@ -442,6 +450,15 @@
     if (orderChannelNote) orderChannelNote.textContent = "";
     if (sendWhatsapp) sendWhatsapp.hidden = true;
     if (sendEmail) sendEmail.className = "btn btn-gold btn-block";
+    if (payOnlineButton) {
+      payOnlineButton.hidden = true;
+      payOnlineButton.disabled = false;
+      payOnlineButton.textContent = "Pay securely online";
+    }
+    if (paymentNote) paymentNote.hidden = true;
+    if (paymentSuccess) paymentSuccess.hidden = true;
+    currentOrderData = null;
+    onlinePaymentBusy = false;
     lastOrderMessage = "";
   }
 
@@ -578,13 +595,22 @@
     };
   }
 
-  function showOrderOptions(order) {
+  function showOrderOptions(order, data) {
     lastOrderMessage = order.text;
+    currentOrderData = data || null;
+    onlinePaymentBusy = false;
+    if (paymentSuccess) paymentSuccess.hidden = true;
     if (orderMessage) {
       orderMessage.textContent = order.text;
       orderMessage.classList.add("is-visible");
     }
     if (orderOptions) orderOptions.classList.add("is-visible");
+    if (payOnlineButton) {
+      payOnlineButton.hidden = !apiBase;
+      payOnlineButton.disabled = false;
+      payOnlineButton.textContent = "Pay securely online";
+    }
+    if (paymentNote) paymentNote.hidden = !apiBase;
 
     const subject = encodeURIComponent(`New order request ${order.reference} — ${config.brandName || "Passion & Culture"}`);
     const body = encodeURIComponent(order.text);
@@ -598,20 +624,166 @@
       if (whatsapp) {
         sendWhatsapp.hidden = false;
         sendWhatsapp.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(order.text)}`;
-        sendWhatsapp.className = "btn btn-gold btn-block";
-        if (sendEmail) sendEmail.className = "btn btn-outline btn-block";
-        if (orderChannelNote) orderChannelNote.textContent = "We'll reply on WhatsApp or email to confirm availability and share payment details.";
       } else {
         sendWhatsapp.hidden = true;
-        if (sendEmail) sendEmail.className = "btn btn-gold btn-block";
-        if (orderChannelNote) orderChannelNote.textContent = "Email is our current ordering channel. You can also copy the details and send them to us directly.";
       }
     }
 
+    if (apiBase) {
+      if (sendEmail) sendEmail.className = "btn btn-outline btn-block";
+      if (sendWhatsapp && !sendWhatsapp.hidden) sendWhatsapp.className = "btn btn-outline btn-block";
+      if (orderChannelNote) orderChannelNote.textContent = "Pay securely online with UPI, cards or netbanking. Prefer to talk first? Send your order by email or WhatsApp and we'll confirm personally.";
+    } else if (whatsapp) {
+      if (sendWhatsapp) sendWhatsapp.className = "btn btn-gold btn-block";
+      if (sendEmail) sendEmail.className = "btn btn-outline btn-block";
+      if (orderChannelNote) orderChannelNote.textContent = "We'll reply on WhatsApp or email to confirm availability and share payment details.";
+    } else {
+      if (sendEmail) sendEmail.className = "btn btn-gold btn-block";
+      if (orderChannelNote) orderChannelNote.textContent = "Email is our current ordering channel. You can also copy the details and send them to us directly.";
+    }
+
     window.setTimeout(() => {
-      const primary = sendWhatsapp && !sendWhatsapp.hidden ? sendWhatsapp : sendEmail;
+      const primary = apiBase && payOnlineButton ? payOnlineButton : (sendWhatsapp && !sendWhatsapp.hidden ? sendWhatsapp : sendEmail);
       if (primary) primary.focus();
     }, 80);
+  }
+
+  function resetPaymentButton() {
+    onlinePaymentBusy = false;
+    if (payOnlineButton) {
+      payOnlineButton.disabled = false;
+      payOnlineButton.textContent = "Pay securely online";
+    }
+  }
+
+  function showPaymentSuccess(order) {
+    onlinePaymentBusy = false;
+    state.cart = [];
+    saveCart();
+    renderCart();
+    if (orderOptions) orderOptions.classList.remove("is-visible");
+    if (orderMessage) orderMessage.classList.remove("is-visible");
+    if (paymentSuccess) paymentSuccess.hidden = false;
+    if (paymentSuccessRef) paymentSuccessRef.textContent = order.reference;
+    if (window.showToast) window.showToast(`Payment received — order ${order.reference} confirmed`);
+    if (continueShoppingButton) continueShoppingButton.focus();
+  }
+
+  function loadRazorpayScript() {
+    return new Promise((resolve, reject) => {
+      if (window.Razorpay) return resolve();
+      const existing = document.querySelector('script[data-razorpay-checkout="true"]');
+      if (existing) {
+        existing.addEventListener("load", resolve, { once: true });
+        existing.addEventListener("error", () => reject(new Error("Could not load Razorpay checkout.")), { once: true });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.dataset.razorpayCheckout = "true";
+      script.addEventListener("load", resolve, { once: true });
+      script.addEventListener("error", () => reject(new Error("Could not load Razorpay checkout.")), { once: true });
+      document.head.appendChild(script);
+    });
+  }
+
+  async function verifyRazorpayPayment(reference, response) {
+    const verifyResponse = await fetch(`${apiBase}/api/payments/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        reference,
+        razorpay_order_id: response.razorpay_order_id,
+        razorpay_payment_id: response.razorpay_payment_id,
+        razorpay_signature: response.razorpay_signature
+      })
+    });
+    const data = await verifyResponse.json().catch(() => ({}));
+    if (!verifyResponse.ok) throw new Error(data.error || "We could not verify your payment.");
+    showPaymentSuccess(data.order);
+  }
+
+  async function completeMockPayment(reference) {
+    const response = await fetch(`${apiBase}/api/payments/mock-complete`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reference })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Test payment could not be completed.");
+    showPaymentSuccess(data.order);
+  }
+
+  async function openRazorpayCheckout(data) {
+    await loadRazorpayScript();
+    if (!window.Razorpay) throw new Error("Razorpay checkout is unavailable.");
+    const payment = data.payment;
+    const razorpay = new window.Razorpay({
+      key: payment.keyId,
+      amount: payment.amount,
+      currency: payment.currency,
+      name: payment.name,
+      description: payment.description,
+      order_id: payment.razorpayOrderId,
+      prefill: payment.prefill,
+      notes: payment.notes,
+      theme: payment.theme,
+      handler: async (response) => {
+        try {
+          await verifyRazorpayPayment(data.order.reference, response);
+        } catch (error) {
+          resetPaymentButton();
+          if (orderChannelNote) orderChannelNote.textContent = `${error.message || "We could not verify your payment."} Please email us with order ${data.order.reference}.`;
+          if (window.showToast) window.showToast(error.message || "Payment verification failed.");
+        }
+      },
+      modal: {
+        ondismiss: () => {
+          resetPaymentButton();
+          if (window.showToast) window.showToast("Payment cancelled. You can try again or send the order by email.");
+        }
+      }
+    });
+    razorpay.on("payment.failed", (response) => {
+      resetPaymentButton();
+      const description = response && response.error && response.error.description ? response.error.description : "Payment failed.";
+      if (orderChannelNote) orderChannelNote.textContent = `${description} You can try again or send the order by email.`;
+      if (window.showToast) window.showToast("Payment failed. Please try again or email us.");
+    });
+    razorpay.open();
+  }
+
+  async function startOnlinePayment() {
+    if (!apiBase || !currentOrderData || onlinePaymentBusy) return;
+    onlinePaymentBusy = true;
+    if (payOnlineButton) {
+      payOnlineButton.disabled = true;
+      payOnlineButton.textContent = "Starting secure checkout...";
+    }
+    try {
+      const response = await fetch(`${apiBase}/api/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: state.cart.map(({ id, qty }) => ({ id, qty })),
+          customer: currentOrderData
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Online payment is unavailable.");
+      if (data.payment && data.payment.provider === "razorpay") {
+        await openRazorpayCheckout(data);
+      } else if (data.payment && data.payment.mock) {
+        await completeMockPayment(data.order.reference);
+      } else {
+        throw new Error("Online payment is unavailable.");
+      }
+    } catch (error) {
+      resetPaymentButton();
+      if (orderChannelNote) orderChannelNote.textContent = `${error.message || "Online payment is unavailable."} Please send your order by email or WhatsApp and we'll confirm personally.`;
+      if (window.showToast) window.showToast(error.message || "Online payment is unavailable. Please use email or WhatsApp.");
+    }
   }
 
   async function copyText(text) {
@@ -750,8 +922,9 @@
           if (firstInvalid) firstInvalid.focus();
           return;
         }
-        const order = buildOrderMessage(getCheckoutData());
-        showOrderOptions(order);
+        const data = getCheckoutData();
+        const order = buildOrderMessage(data);
+        showOrderOptions(order, data);
         if (orderOptions) {
           orderOptions.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "nearest" });
         }
@@ -760,6 +933,16 @@
       checkoutForm.addEventListener("input", (event) => {
         const target = event.target;
         if (target && target.matches("input, select, textarea")) setFieldError(target, "");
+      });
+    }
+
+    if (payOnlineButton) payOnlineButton.addEventListener("click", startOnlinePayment);
+
+    if (continueShoppingButton) {
+      continueShoppingButton.addEventListener("click", () => {
+        closeModal(checkoutModal);
+        const brews = document.getElementById("brews");
+        if (brews) brews.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
       });
     }
 

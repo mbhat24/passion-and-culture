@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Orders — Passion &amp; Culture Admin</title>
+  <link rel="icon" href="/admin/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-wrap header-inner">
+      <div class="admin-brand">
+        <div class="brand-mark" aria-hidden="true">P&amp;C</div>
+        <div>
+          <strong>Passion &amp; Culture</strong>
+          <span>Order desk</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" type="button" id="refresh-btn">Refresh</button>
+        <button class="btn btn-ghost" type="button" id="logout-btn" hidden>Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <section id="login-view" class="login-card">
+      <span class="eyebrow">Admin access</span>
+      <h1>Order desk</h1>
+      <p>Enter the admin token from the backend environment to view orders, confirm payments and update delivery status.</p>
+      <form id="login-form">
+        <label for="admin-token">Admin token</label>
+        <input id="admin-token" type="password" autocomplete="current-password" placeholder="Enter ADMIN_TOKEN" required>
+        <button class="btn btn-gold btn-block" type="submit">Unlock orders</button>
+        <p class="form-error" id="login-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Live orders</span>
+          <h1>Good morning, Ranjita.</h1>
+          <p>Every order here is a small batch promise. Confirm payments, pack bottles and share tracking links.</p>
+        </div>
+        <div class="mode-pill" id="payment-mode">Checking payment mode…</div>
+      </div>
+
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="filter-status">Order status</label>
+          <select id="filter-status">
+            <option value="all">All statuses</option>
+            <option value="new">New</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="packed">Packed</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-payment">Payment</label>
+          <select id="filter-payment">
+            <option value="all">All payments</option>
+            <option value="paid">Paid</option>
+            <option value="pending">Pending</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+        <div class="field field-search">
+          <label for="filter-search">Search</label>
+          <input id="filter-search" type="search" placeholder="Reference, name, phone or email">
+        </div>
+        <button class="btn btn-plum" type="button" id="apply-filters">Apply</button>
+      </div>
+
+      <div class="orders-head">
+        <h2>Orders <span id="orders-count"></span></h2>
+        <span id="orders-updated"></span>
+      </div>
+
+      <div id="orders-list" class="orders-list"></div>
+      <div id="orders-empty" class="empty-card" hidden>
+        <h3>No orders yet</h3>
+        <p>When a customer completes checkout, the order will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

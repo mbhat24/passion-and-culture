@@ -41,7 +41,21 @@ const requiredFiles = [
   "assets/images/kokum-grove.jpg",
   "assets/images/lemongrass-bloom.jpg",
   "assets/images/founders-four.jpg",
-  "assets/images/culture-club.jpg"
+  "assets/images/culture-club.jpg",
+  "MARKETING.md",
+  "backend/server.js",
+  "backend/catalog.js",
+  "backend/db.js",
+  "backend/payments.js",
+  "backend/notifications.js",
+  "backend/public/admin.html",
+  "backend/public/admin.js",
+  "backend/public/admin.css",
+  "backend/test/api.test.js",
+  "backend/package.json",
+  "backend/package-lock.json",
+  "backend/.env.example",
+  "backend/README.md"
 ];
 
 requiredFiles.forEach((file) => {
@@ -89,6 +103,14 @@ if (!productIds.length) fail("No products found in assets/js/products.js");
 [...productsSource.matchAll(/image:\s*"([^"]+)"/g)].forEach((match) => {
   if (!fileExists(match[1])) fail(`Missing product image: ${match[1]}`);
 });
+
+const backendCatalog = readFileSync(resolve(root, "backend/catalog.js"), "utf8");
+const backendIds = [...backendCatalog.matchAll(/\{\s*id:\s*"([^"]+)"/g)].map((match) => match[1]);
+const frontendSet = [...new Set(productIds)].sort();
+const backendSet = [...new Set(backendIds)].sort();
+if (JSON.stringify(frontendSet) !== JSON.stringify(backendSet)) {
+  fail(`Product catalogue mismatch: frontend [${frontendSet.join(", ")}] vs backend [${backendSet.join(", ")}]`);
+}
 
 try {
   JSON.parse(readFileSync(resolve(root, "manifest.webmanifest"), "utf8"));

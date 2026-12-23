@@ -24,3 +24,11 @@ jobs:
 
       - name: Validate links, assets, products and JavaScript
         run: node scripts/validate.mjs
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Run backend API tests
+        working-directory: backend
+        run: npm test

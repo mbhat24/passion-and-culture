@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Passion &amp; Culture brand mark</title>
+  <desc id="desc">A golden passion fruit cross-section with a green leaf inside a deep plum medallion</desc>
+  <circle cx="32" cy="32" r="32" fill="#1A0F22"/>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#F4B63F" stroke-width="1.2"/>
+  <circle cx="32" cy="34" r="17" fill="#D63F6A"/>
+  <circle cx="32" cy="34" r="13.5" fill="#F4B63F"/>
+  <g fill="#1A0F22">
+    <circle cx="32" cy="23.5" r="1.5"/><circle cx="38.4" cy="25.7" r="1.5"/>
+    <circle cx="41.3" cy="31.5" r="1.5"/><circle cx="39.4" cy="38" r="1.5"/>
+    <circle cx="34.2" cy="42.4" r="1.5"/><circle cx="28.5" cy="41.7" r="1.5"/>
+    <circle cx="24.1" cy="37.3" r="1.5"/><circle cx="23.4" cy="30.8" r="1.5"/>
+    <circle cx="26.9" cy="25.7" r="1.5"/><circle cx="32" cy="34" r="2.2"/>
+  </g>
+  <path d="M32 16.5c4.2-4.5 9-4.9 13-3.7-1.2 4.4-5.4 7.6-13 7.2Z" fill="#A8C66C"/>
+  <path d="M32 16.5c-4.2-4.5-9-4.9-13-3.7 1.2 4.4 5.4 7.6 13 7.2Z" fill="#7FA650"/>
+  <path d="M32 15v7" stroke="#1F5A3C" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

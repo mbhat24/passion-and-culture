@@ -10,6 +10,8 @@ window.PASSION_CULTURE = Object.freeze({
   instagramUrl: "",
   // Add the FSSAI licence number here when issued; the footer will display it automatically.
   fssaiLicense: "",
+  // Backend API URL, e.g. "https://passion-culture-api.onrender.com". Leave blank for email/WhatsApp-only ordering.
+  apiBaseUrl: "",
   freeShippingThreshold: 999,
   flatShippingRate: 79,
   currency: "INR",

@@ -23,13 +23,15 @@ Founded by **Ranjita Hegde**, who holds an MSc in Biotechnology and has industry
 
 - Custom brand identity: logo mark, favicons, PWA icons, Open Graph image and product bottle illustrations.
 - Deep plum, passion-fruit gold, botanical green and cream visual system with Fraunces and Manrope.
-- Hero, brand story, science/process section, founder story, serving ritual, ingredient transparency, FAQ and contact.
+- Hero, brand manifesto, brand story, science/process section, founder story, serving ritual, ingredient transparency, FAQ and contact.
 - Six products: four 250 ml brews and two curated packs.
 - Search, category filters, sorting, quick-view details and persistent shopping bag.
-- Checkout that collects delivery details and opens a ready-to-send order in email — or WhatsApp when a number is configured.
+- Checkout that supports **secure online payments via Razorpay** when the backend is connected, with email/WhatsApp ordering as a fallback.
 - Founding-batch enquiry form that opens a pre-filled email.
 - Shipping, storage, safety, ingredients, privacy, terms and image-credit policies.
 - Local SEO metadata, JSON-LD, sitemap, robots.txt, 404 page, PWA manifest and service worker.
+- **Backend API** in `backend/`: server-side pricing, SQLite orders, Razorpay orders + signature verification, webhook handling, mock payment mode, Resend email notifications and an admin order desk at `/admin`.
+- **Marketing playbook** in `MARKETING.md`: manifesto, founder story, launch campaign, content calendar, social scripts, email flows and stockist pitch.
 - GitHub Actions validation workflow and a launch checklist.
 
 ## Run locally
@@ -42,6 +44,20 @@ python3 -m http.server 8080
 ```
 
 Open http://localhost:8080.
+
+### Run the payment backend locally
+
+```bash
+cd backend
+cp .env.example .env
+# set ADMIN_TOKEN in .env
+npm install
+npm run dev
+```
+
+API: http://localhost:8787 · Admin: http://localhost:8787/admin
+
+Without Razorpay keys, the backend runs in **mock payment mode** (safe for local testing; disabled automatically in production unless explicitly enabled). To connect the storefront locally, set `apiBaseUrl: "http://127.0.0.1:8787"` in `assets/js/config.js`. See `backend/README.md` for Razorpay setup and deployment.
 
 ## Personalise before launch
 
@@ -56,6 +72,7 @@ window.PASSION_CULTURE = Object.freeze({
   whatsappNumber: "", // e.g. "919876543210" — enables WhatsApp order buttons
   instagramUrl: "",
   fssaiLicense: "",   // add when issued; shown in the footer automatically
+  apiBaseUrl: "",     // e.g. "https://passion-culture-api.onrender.com" — enables online payments
   freeShippingThreshold: 999,
   flatShippingRate: 79,
   siteUrl: "https://mbhat24.github.io/passion-and-culture/"
@@ -65,6 +82,7 @@ window.PASSION_CULTURE = Object.freeze({
 - **Email** is currently used for orders, enquiries and policy contact.
 - **WhatsApp** is optional. Add the number in international format without `+` and checkout will show a “Send on WhatsApp” button.
 - **FSSAI licence** is optional in config; when added it appears in the footer. Do not display a licence number until it is actually issued.
+- **`apiBaseUrl`** is optional. Leave it blank for email/WhatsApp-only ordering. When set to a deployed backend, checkout adds “Pay securely online” via Razorpay and keeps email/WhatsApp as fallbacks.
 
 ### 2. Products and pricing
 
@@ -96,16 +114,31 @@ Keep the filenames or update the paths in `assets/js/products.js` and `index.htm
 - **Address:** The site intentionally does not publish a home street address; keep pickup by appointment only.
 - **Custom domain:** If you add one, update canonical/Open Graph URLs in `index.html`, `policies.html`, `sitemap.xml` and `robots.txt`.
 
+### 5. Online payments and the backend
+
+The backend lives in `backend/`. It is a separate Node.js service, because GitHub Pages cannot run server-side payment code.
+
+- **Local / mock mode:** works without Razorpay keys; use it to test the full order → payment → confirmation → admin flow.
+- **Razorpay mode:** set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`. Add the webhook URL `https://<api-host>/api/webhooks/razorpay` in Razorpay and subscribe to `payment.captured`, `order.paid` and `payment.failed`.
+- **Admin dashboard:** `/admin` with `ADMIN_TOKEN`; confirm payments, pack/ship orders, add tracking links and notes, and view the order timeline.
+- **Email notifications:** optional Resend integration for admin new-order alerts, customer payment confirmations and shipping updates.
+- **Production guard:** mock payments are disabled in production unless `ALLOW_MOCK_PAYMENTS=true`; configure Razorpay before going live.
+- **Data:** SQLite needs a persistent disk/volume. Use the included `Dockerfile` or `render.yaml`, or move to Postgres for a larger deployment.
+- **Secrets:** never commit `.env` or Razorpay keys. The static frontend only receives the public Razorpay `key_id` from the backend at checkout time.
+
+See `backend/README.md` for the full API, environment variables, Razorpay onboarding and deployment steps.
+
 ## How ordering works
 
-This is a static site, so there is no payment gateway or server. The order flow is intentionally personal:
+The storefront is static, with an optional payment backend:
 
 1. Customer adds brews to the bag.
 2. Customer opens “Complete order”, fills in delivery details and reviews the order summary.
-3. The order opens in the customer's email app (or WhatsApp if configured) as a ready-to-send message.
-4. The brewery confirms availability, shares UPI/bank transfer details, and arranges delivery or pickup.
+3. **If the backend is connected:** the customer can pay securely via Razorpay (UPI, cards, netbanking). The backend verifies the signature, marks the order paid, stores it and notifies the team/customer. Email and WhatsApp remain available as fallbacks.
+4. **If the backend is not connected or payment fails:** the order opens in the customer's email app (or WhatsApp if configured) as a ready-to-send message.
+5. The brewery confirms availability, payment and delivery personally.
 
-Nothing is stored on the website. The bag lives only in the visitor's browser using `localStorage`.
+The bag lives only in the visitor's browser using `localStorage`. Order data is stored on the backend only when online checkout is used.
 
 ## Deployment
 
@@ -115,6 +148,8 @@ The site is deployed with GitHub Pages from the `main` branch root.
 - URL: https://mbhat24.github.io/passion-and-culture/
 
 Any push to `main` updates the live site automatically. `.nojekyll` is included so GitHub Pages serves the static files directly.
+
+The backend is deployed separately. Use `backend/Dockerfile` or `backend/render.yaml`, set the environment variables, then add the API URL to `apiBaseUrl` in `assets/js/config.js` and push the static site. Keep the backend's `CORS_ORIGINS` set to `https://mbhat24.github.io`.
 
 ## Project structure
 
@@ -140,8 +175,21 @@ passionfruit-kombucha/
 │       ├── products.js
 │       ├── ui.js
 │       └── shop.js
+├── backend/
+│   ├── server.js
+│   ├── catalog.js
+│   ├── db.js
+│   ├── payments.js
+│   ├── notifications.js
+│   ├── public/          # admin dashboard
+│   ├── test/            # API tests
+│   ├── Dockerfile
+│   ├── render.yaml
+│   ├── .env.example
+│   └── README.md
 ├── scripts/validate.mjs
 ├── .github/workflows/validate.yml
+├── MARKETING.md
 ├── CREDITS.md
 └── README.md
 ```
@@ -152,6 +200,10 @@ Run `node scripts/validate.mjs` to check local links, anchors, images, product I
 
 - [ ] Confirm the brand name, trademark search and domain/social handles.
 - [ ] Add the real business email and WhatsApp number in `assets/js/config.js`.
+- [ ] Create a Razorpay account, complete KYC and generate live keys.
+- [ ] Deploy the backend with a persistent disk and set all environment variables.
+- [ ] Configure the Razorpay webhook URL and secret.
+- [ ] Set `apiBaseUrl` in `assets/js/config.js` and test a real ₹1 order in live mode.
 - [ ] Complete FSSAI registration and add the licence number.
 - [ ] Finalise recipes, nutrition/lab testing, shelf life and alcohol content.
 - [ ] Replace demo products, prices and descriptions with real details.

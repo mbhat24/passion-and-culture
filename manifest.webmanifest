@@ -1,0 +1,25 @@
+{
+  "name": "Passion & Culture — Small-Batch Kombucha",
+  "short_name": "P&C Kombucha",
+  "description": "Raw, unpasteurised passion fruit kombucha brewed in small batches in Sirsi, Karnataka.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1a0f22",
+  "theme_color": "#1a0f22",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

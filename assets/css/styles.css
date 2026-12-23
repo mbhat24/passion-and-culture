@@ -1323,7 +1323,7 @@ a {
   right: -22px;
   bottom: 34px;
   z-index: 2;
-  max-width: 230px;
+  max-width: 272px;
   padding: 22px 24px;
   border-radius: 12px;
   background: var(--magenta);
@@ -1340,9 +1340,10 @@ a {
 }
 
 .story-note span {
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.8);
 }
